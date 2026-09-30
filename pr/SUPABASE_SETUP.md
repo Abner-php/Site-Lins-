@@ -1,5 +1,7 @@
 # Como ativar o backend
 
+Consulte também `ENVIRONMENTS.md` para separar produção, preview e desenvolvimento sem expor segredos.
+
 1. Crie um projeto no Supabase usando o e-mail `jonas.guita.jazz@gmail.com`.
 2. Aplique todos os arquivos de `supabase/migrations` em ordem cronológica. Com o Supabase CLI vinculado ao projeto, prefira `supabase db push`; pelo **SQL Editor**, execute cada migration ainda não aplicada.
 3. Em **Authentication > Providers**, habilite Email e mantenha a confirmação de e-mail ativa. Em **URL Configuration**, cadastre a URL do site e permita `https://seu-dominio/curso.html**` como redirect.
@@ -10,7 +12,7 @@
    supabase functions deploy create-payment
    supabase functions deploy payment-webhook
    ```
-7. Em **Edge Functions > Secrets**, cadastre `MERCADO_PAGO_ACCESS_TOKEN`, `MERCADO_PAGO_WEBHOOK_SECRET` e `SITE_URL`. A service role é disponibilizada pelo Supabase para a função; nunca a coloque no frontend.
+7. Em **Edge Functions > Secrets**, cadastre `MERCADO_PAGO_ACCESS_TOKEN`, `MERCADO_PAGO_WEBHOOK_SECRET` e `SITE_URL` separadamente em preview e produção. A service role é disponibilizada pelo Supabase para a função; nunca a coloque no frontend.
 8. No Mercado Pago, configure o Webhook para `/functions/v1/payment-webhook`, habilite o evento Pagamentos e copie a assinatura secreta para `MERCADO_PAGO_WEBHOOK_SECRET`.
 
 O webhook aceita somente assinaturas HMAC válidas com `x-signature` e `x-request-id`. Por padrão, a assinatura expira em 5 minutos para bloquear replays antigos. A migration `20260924_webhook_idempotency.sql` registra cada pagamento de forma transacional: entregas repetidas retornam sucesso ao Mercado Pago, mas não repetem a matrícula nem os efeitos financeiros.

@@ -1,5 +1,7 @@
 # Backend Java — Jonas Lins
 
+As variáveis de produção e preview estão documentadas em `../ENVIRONMENTS.md`.
+
 API em Java 21, Spring Boot 4.1.1 e PostgreSQL. Ela substitui a alternativa Supabase.
 
 ## Rodar localmente

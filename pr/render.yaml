@@ -1,3 +1,6 @@
+previews:
+  generation: off
+
 services:
   - type: web
     name: jonas-lins-api
@@ -21,11 +24,26 @@ services:
         generateValue: true
       - key: APP_JONAS_EMAIL
         value: jonas.guita.jazz@gmail.com
+      - key: APP_ALLOWED_ORIGINS
+        sync: false
   - type: web
     name: jonas-lins-site
     runtime: static
-    buildCommand: mkdir -p public && cp index.html style.css script.js curso.html curso.css curso.js aluno.html aluno.js admin.html admin.js course-config.js public/
+    buildCommand: npm run check:secrets && npm run build:site
     staticPublishPath: public
+    envVars:
+      - key: COURSE_ENVIRONMENT
+        value: production
+      - key: PUBLIC_API_URL
+        sync: false
+      - key: PUBLIC_SITE_URL
+        sync: false
+      - key: PUBLIC_SUPABASE_URL
+        sync: false
+      - key: PUBLIC_SUPABASE_ANON_KEY
+        sync: false
+      - key: PUBLIC_WHATSAPP_NUMBER
+        value: "5511953949790"
 databases:
   - name: jonas-lins-db
     plan: free
