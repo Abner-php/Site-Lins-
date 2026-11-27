@@ -5,7 +5,7 @@ services:
   - type: web
     name: jonas-lins-api
     runtime: docker
-    rootDir: backend-java
+    rootDir: pr/backend-java
     plan: free
     envVars:
       - key: DATABASE_URL
@@ -29,15 +29,22 @@ services:
   - type: web
     name: jonas-lins-site
     runtime: static
+    rootDir: pr
     buildCommand: npm run check:secrets && npm run build:site
     staticPublishPath: public
     envVars:
       - key: COURSE_ENVIRONMENT
         value: production
       - key: PUBLIC_API_URL
-        sync: false
+        fromService:
+          type: web
+          name: jonas-lins-api
+          envVarKey: RENDER_EXTERNAL_URL
       - key: PUBLIC_SITE_URL
-        sync: false
+        fromService:
+          type: web
+          name: jonas-lins-site
+          envVarKey: RENDER_EXTERNAL_URL
       - key: PUBLIC_SUPABASE_URL
         sync: false
       - key: PUBLIC_SUPABASE_ANON_KEY

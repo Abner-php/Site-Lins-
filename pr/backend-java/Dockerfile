@@ -8,4 +8,4 @@ FROM eclipse-temurin:21-jre
 WORKDIR /app
 COPY --from=build /app/target/*.jar app.jar
 EXPOSE 8080
-ENTRYPOINT ["java", "-Dserver.port=${PORT:-8080}", "-jar", "app.jar"]
+ENTRYPOINT ["sh", "-c", "jdbc_url=\"${DATABASE_URL:-jdbc:postgresql://localhost:5432/jonaslins}\"; case \"$jdbc_url\" in postgresql://*) jdbc_url=\"jdbc:$jdbc_url\" ;; esac; exec java -Dserver.port=\"${PORT:-8080}\" -jar app.jar --spring.datasource.url=\"$jdbc_url\""]
